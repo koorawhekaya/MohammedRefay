@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>موقع السوشيال ميديا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7ec; --ink:#1c1430; --muted:#5d5470; --card:#ffffff;
+  --line:rgba(28,20,48,.12);
+  --shock:#ff4d2e; --shock2:#ffb020;
+  --wamda:#7c3aed; --wamda2:#06b6d4;
+  --kholasa:#0a9d58; --kholasa2:#facc15;
+  --shadow:0 18px 40px rgba(28,20,48,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#120e22; --ink:#fff7ec; --muted:#c9c0dd; --card:#1d1736; --line:rgba(255,247,236,.16); --shadow:0 18px 40px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{
+  margin:0; font-family:"Cairo",system-ui,sans-serif; color:var(--ink); background:var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:44px 0 8px;text-align:center}
+.hero .burst{
+  position:absolute; inset:-60px 0 auto; height:340px; pointer-events:none; opacity:.55;
+  background:
+    radial-gradient(220px 220px at 12% 30%, color-mix(in srgb, var(--shock) 45%, transparent), transparent 70%),
+    radial-gradient(240px 240px at 88% 20%, color-mix(in srgb, var(--wamda2) 45%, transparent), transparent 70%),
+    radial-gradient(200px 200px at 55% 0%, color-mix(in srgb, var(--shock2) 50%, transparent), transparent 70%);
+}
+.hero h1{
+  position:relative; font-family:"Changa","Cairo",sans-serif; font-weight:800;
+  font-size:clamp(2.4rem,9vw,4.6rem); line-height:1.15; margin:0 0 10px;
+}
+.hero h1 .hl{
+  background:linear-gradient(90deg,var(--shock),var(--shock2) 45%,var(--wamda) 75%,var(--wamda2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p{position:relative;margin:0 auto;max-width:34rem;color:var(--muted);font-size:1.08rem;font-weight:600;line-height:1.9}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.chips a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;
+  background:var(--card);border:2px solid var(--line);text-decoration:none;font-weight:800;font-size:.98rem;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.chips a:hover{transform:translateY(-2px)}
+.chips .dot{width:11px;height:11px;border-radius:50%}
+.dot.shock{background:var(--shock)} .dot.wamda{background:var(--wamda)} .dot.kholasa{background:var(--kholasa)}
+
+/* ---------- Brand sections ---------- */
+.brand{
+  margin-top:34px;background:var(--card);border:2px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.brand-head{position:relative;padding:30px 26px 22px;color:#fff;overflow:hidden}
+.brand-head::after{
+  content:"";position:absolute;inset:auto -30px -70px auto;width:220px;height:220px;border-radius:50%;
+  border:26px solid rgba(255,255,255,.18);
+}
+.brand-head .tag{
+  display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.45);
+  padding:3px 14px;border-radius:999px;font-weight:800;font-size:.85rem;margin-bottom:12px;
+}
+.brand-head h2{
+  position:relative;z-index:1;margin:0;font-family:"Changa","Cairo",sans-serif;font-weight:800;
+  font-size:clamp(2rem,7.5vw,3.2rem);line-height:1.2;
+}
+.brand-head .slogan{position:relative;z-index:1;margin:6px 0 0;font-weight:700;font-size:1.05rem;opacity:.95}
+.shock .brand-head{background:linear-gradient(120deg,#e8320f,var(--shock) 45%,var(--shock2))}
+.wamda .brand-head{background:linear-gradient(120deg,#5b21b6,var(--wamda) 45%,var(--wamda2))}
+.kholasa .brand-head{background:linear-gradient(120deg,#066e3d,var(--kholasa) 55%,#22c55e)}
+.brand-body{padding:22px 26px 26px}
+.brand-body>p{margin:0 0 20px;color:var(--muted);font-size:1.05rem;font-weight:600;line-height:1.95}
+.links{display:grid;gap:14px}
+@media (min-width:720px){ .links.two{grid-template-columns:1fr 1fr} }
+
+.link-btn{
+  display:flex;align-items:center;gap:16px;min-height:72px;padding:14px 18px;border-radius:20px;
+  text-decoration:none;border:2px solid var(--line);background:var(--bg);
+  transition:transform .15s ease,border-color .15s ease;
+}
+.link-btn:hover{transform:translateY(-2px)}
+.link-btn:focus-visible,.chips a:focus-visible{outline:3px solid var(--wamda2);outline-offset:2px}
+.link-btn .icon{
+  flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+}
+.icon.yt{background:#ff0033}
+.icon.fb{background:#1877f2}
+.icon.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 35%,#d62976 65%,#962fbf 90%)}
+.icon svg{width:28px;height:28px;fill:currentColor}
+.link-btn .meta{flex:1;min-width:0}
+.link-btn .meta b{display:block;font-size:1.08rem;font-weight:800;line-height:1.4}
+.link-btn .meta span{display:block;color:var(--muted);font-weight:600;font-size:.92rem;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-btn .go{
+  flex:0 0 auto;font-weight:900;font-size:.95rem;padding:10px 18px;border-radius:999px;color:#fff;
+}
+.shock .go{background:var(--shock)} .wamda .go{background:var(--wamda)} .kholasa .go{background:var(--kholasa)}
+
+footer{margin-top:40px;text-align:center;color:var(--muted);font-weight:700;line-height:2}
+footer .names{font-family:"Changa","Cairo",sans-serif;font-size:1.15rem;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="burst" aria-hidden="true"></div>
+    <h1>كل حساباتنا<br><span class="hl">في مكان واحد</span></h1>
+    <p>تابع «معلومة هتصدمك» و«ومضة ولقطة» و«الخلاصة» على يوتيوب وفيسبوك وإنستجرام — اختار المنصة اللي تعجبك واضغط متابعة.</p>
+    <nav class="chips" aria-label="انتقال سريع">
+      <a href="#hatsadmak"><span class="dot shock"></span>معلومة هتصدمك</a>
+      <a href="#wamda"><span class="dot wamda"></span>ومضة ولقطة</a>
+      <a href="#kholasa"><span class="dot kholasa"></span>الخلاصة</a>
+    </nav>
+  </header>
+
+  <!-- معلومة هتصدمك -->
+  <section class="brand shock" id="hatsadmak">
+    <div class="brand-head">
+      <span class="tag">حقائق وقصص قصيرة</span>
+      <h2>معلومة هتصدمك</h2>
+      <p class="slogan">معلومة صغيرة… بس هتخليك تقول: إيه ده؟!</p>
+    </div>
+    <div class="brand-body">
+      <p>فيديوهات قصيرة بالعربي عن حقائق مدهشة وقصص غريبة من حوالينا، بتعليق صوتي وحكاية سريعة تخطفك من أول ثانية.</p>
+      <div class="links two">
+        <a class="link-btn" href="https://www.youtube.com/@Hatsadmak30" target="_blank" rel="noopener">
+          <span class="icon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg></span>
+          <span class="meta"><b>يوتيوب</b><span>@Hatsadmak30</span></span>
+          <span class="go">تابعنا</span>
+        </a>
+        <a class="link-btn" href="https://www.facebook.com/profile.php?id=61597312988688" target="_blank" rel="noopener">
+          <span class="icon fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span>
+          <span class="meta"><b>فيسبوك</b><span style="direction:rtl">صفحة معلومة هتصدمك</span></span>
+          <span class="go">تابعنا</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ومضة ولقطة -->
+  <section class="brand wamda" id="wamda">
+    <div class="brand-head">
+      <span class="tag">لقطات وحكايات وأخبار خفيفة</span>
+      <h2>ومضة ولقطة</h2>
+      <p class="slogan">كل لحظة تستحق لقطة</p>
+    </div>
+    <div class="brand-body">
+      <p>لقطات وحكايات وأخبار خفيفة من مصر والعالم، وريلز يومية بمواضيع مختلفة — من إشارات جسمك لأسئلة «ماذا لو؟».</p>
+      <div class="links two">
+        <a class="link-btn" href="https://www.facebook.com/mh522m" target="_blank" rel="noopener">
+          <span class="icon fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></span>
+          <span class="meta"><b>فيسبوك</b><span>@mh522m</span></span>
+          <span class="go">تابعنا</span>
+        </a>
+        <a class="link-btn" href="https://www.instagram.com/mohammmedrefay" target="_blank" rel="noopener">
+          <span class="icon ig" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm7.9-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg></span>
+          <span class="meta"><b>إنستجرام</b><span>@mohammmedrefay</span></span>
+          <span class="go">تابعنا</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخلاصة -->
+  <section class="brand kholasa" id="kholasa">
+    <div class="brand-head">
+      <span class="tag">حكايات كورة</span>
+      <h2>الخلاصة</h2>
+      <p class="slogan">الحكاية اللي ورا النتيجة</p>
+    </div>
+    <div class="brand-body">
+      <p>حكايات كورة وأرقام موثقة من ورا النتيجة: تحليل وملخصات وقصص الماتشات اللي ما بتتقالش في العناوين.</p>
+      <div class="links">
+        <a class="link-btn" href="https://www.youtube.com/@hekayatallaeeba" target="_blank" rel="noopener">
+          <span class="icon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg></span>
+          <span class="meta"><b>يوتيوب</b><span>@hekayatallaeeba</span></span>
+          <span class="go">تابعنا</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="names">معلومة هتصدمك · ومضة ولقطة · الخلاصة</div>
+    <div>شكراً لمتابعتك — وجودك معانا هو اللي بيكبّر الحكاية.</div>
+  </footer>
+
+</div>
+</body>
+</html>
